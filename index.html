@@ -1,343 +1,254 @@
-<!DOCTYPE html>
-<html lang="da">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f2937">
-<title>Træningsrotation</title>
+<meta name="theme-color" content="#101714">
+<meta name="description" content="A private, offline Qada Salah tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Qada Tracker</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f3f4f6}
-html{min-height:100%;background:#f3f4f6}
-*{box-sizing:border-box}
-body{margin:0;padding:10px;max-width:620px;margin-inline:auto;min-height:100dvh;background:#f3f4f6}
-.card{background:white;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
-.title{font-size:13px;color:#6b7280;margin-bottom:3px}
-.next{font-size:26px;font-weight:750;margin-bottom:4px}
-.small{font-size:13px;color:#6b7280}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.tab{border:0;border-radius:10px;padding:10px 4px;background:#e5e7eb;font-weight:650}
-.tab.active{background:#1f2937;color:white}
-button{font:inherit;cursor:pointer}
-.done{background:#e5e7eb;color:#374151}
-.done.ready{background:#16a34a;color:white}
-.group{width:100%;text-align:left;border:1px solid #e5e7eb;background:white;border-radius:10px;padding:10px 12px;margin:5px 0}
-.group.selected{border:2px solid #2563eb;background:#eff6ff}
-.section{display:none}
-.section.active{display:block}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.action{border:0;border-radius:9px;padding:10px 12px;background:#e5e7eb}
-.action.primary{background:#2563eb;color:white}
-.action.danger{background:#fee2e2;color:#991b1b}
-textarea{width:100%;min-height:180px;border:1px solid #d1d5db;border-radius:10px;padding:10px;font:inherit}
-.history{border-bottom:1px solid #eee;padding:9px 0}
-.empty{text-align:center;color:#6b7280;padding:20px}
-.app-version{text-align:center;color:#9ca3af;font-size:10px;padding:12px 0 4px}
-.theme-toggle{margin-top:8px}
-.edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;align-items:stretch}
-.edit-actions .action{width:100%;height:42px;min-height:42px;margin:0;padding:0 8px;font-size:13px;display:flex;align-items:center;justify-content:center}
-html:has(body.dark){background:#111827}
-body.dark{background:#111827;color:#f3f4f6}
-body.dark .card{background:#1f2937;box-shadow:0 1px 4px #0006}
-body.dark .title,body.dark .small{color:#9ca3af}
-body.dark .tab{background:#374151;color:#e5e7eb}
-body.dark .tab.active{background:#f3f4f6;color:#111827}
-body.dark .group{background:#1f2937;color:#f3f4f6;border-color:#374151}
-body.dark .group.selected{background:#172554;border-color:#60a5fa}
-body.dark .done{background:#374151;color:#e5e7eb}
-body.dark .done.ready{background:#16a34a;color:white}
-body.dark .action{background:#374151;color:#f3f4f6}
-body.dark .action.primary{background:#2563eb;color:white}
-body.dark .action.danger{background:#7f1d1d;color:#fecaca}
-body.dark textarea{background:#111827;color:#f3f4f6;border-color:#4b5563}
-body.dark .history{border-color:#374151}
-body.dark .empty{color:#9ca3af}
-input[type=file]{display:none}
-
-/* v1.8: identical UI for rotation and cardio buttons */
-.action-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:8px!important}
-.action-row button,.action-row .done,.action-row .cardio{
-  width:100%!important;height:46px!important;min-height:46px!important;
-  margin:0!important;padding:8px!important;border:0!important;
-  border-radius:10px!important;font:inherit!important;font-size:13px!important;
-  font-weight:700!important;display:flex!important;
-  align-items:center!important;justify-content:center!important;
-}
-.action-row .done{background:#e5e7eb!important;color:#374151!important}
-.action-row .done.ready{background:#16a34a!important;color:white!important}
-.action-row .cardio{background:#e5e7eb!important;color:#374151!important}
-.action-row .cardio.registered{background:#16a34a!important;color:white!important}
-body.dark .action-row .cardio.registered{background:#16a34a!important;color:white!important}
-.action-row button:disabled{opacity:1!important}
-body.dark .action-row .done{background:#374151!important;color:#e5e7eb!important}
-body.dark .action-row .done.ready{background:#16a34a!important;color:white!important}
-body.dark .action-row .cardio{background:#374151!important;color:#e5e7eb!important}
+:root{color-scheme:dark;--bg:#0e1512;--panel:#17211c;--panel2:#1d2a23;--line:#2b3a31;--text:#edf5ef;--muted:#9aaba0;--accent:#70d69a;--accent2:#245f40;--danger:#ff8b8b;--shadow:0 8px 26px #0004}
+:root[data-theme="light"]{color-scheme:light;--bg:#f2f6f3;--panel:#fff;--panel2:#edf4ef;--line:#dce7df;--text:#17251c;--muted:#64756a;--accent:#167a43;--accent2:#d9f1e2;--danger:#b52f38;--shadow:0 8px 26px #183a2510}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{max-width:520px;margin:0 auto;padding:0 13px calc(82px + env(safe-area-inset-bottom))}
+button,input{font:inherit}button{cursor:pointer}
+header{height:56px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:750;letter-spacing:.2px;font-size:18px;display:flex;align-items:center;gap:9px}
+.logo{width:29px;height:29px;border-radius:10px;background:var(--accent2);display:grid;place-items:center;color:var(--accent);font-weight:900}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);width:38px;height:38px;border-radius:12px;font-size:17px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;max-width:520px;margin:auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+nav button{border:0;border-radius:12px;background:transparent;color:var(--muted);padding:8px 3px;font-size:12px;font-weight:650}
+nav button.active{background:var(--panel2);color:var(--accent)}
+nav .navico{display:block;font-size:18px;line-height:21px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}
+h1{font-size:23px;margin:10px 0 4px;letter-spacing:-.4px}h2{font-size:16px;margin:0 0 11px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin:11px 0;box-shadow:var(--shadow)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sectionhead h2{margin:0}
+.prayer-row{display:grid;grid-template-columns:1fr 112px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.prayer-row:last-child{border:0}
+.prayer-name{font-weight:650;font-size:14px}
+.prayer-hint{font-size:10px;color:var(--muted)}
+input[type=number],input[type=date]{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none}
+input:focus{border-color:var(--accent)}
+.fieldlabel{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}
+.target-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.target{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:10px 0;font-weight:750}
+.target.selected{background:var(--accent2);border-color:var(--accent);color:var(--accent)}
+.btn{border:0;border-radius:12px;background:var(--accent);color:#082012;font-weight:800;padding:12px 15px;width:100%;margin-top:11px}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metric{background:var(--panel2);border-radius:13px;padding:11px}
+.metric .value{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.metric .label{font-size:11px;color:var(--muted);margin-top:2px}
+.progress{height:9px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:10px 0 6px}
+.progress>div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}
+.bigdate{font-size:20px;font-weight:800}
+.date-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{font-size:11px;color:var(--accent);background:var(--accent2);padding:5px 9px;border-radius:30px;font-weight:700}
+.set-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.setbtn{padding:14px 0;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);font-weight:800;font-size:16px}
+.setbtn.selected{background:var(--accent2);border-color:var(--accent);color:var(--accent)}
+.note{font-size:11px;color:var(--muted);line-height:1.45}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month-title{font-size:16px;font-weight:800}
+.month-nav{display:flex;gap:6px}
+.month-nav button{width:34px;height:34px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:700;padding:3px 0}
+.day{min-height:49px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px}
+.day .num{font-size:11px;color:var(--muted)}
+.day .count{font-size:12px;font-weight:800;min-height:14px}
+.day.done{background:var(--accent2);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.day.done .count{color:var(--accent)}
+.day.today{outline:2px solid var(--accent);outline-offset:1px}
+.day.empty{visibility:hidden}
+.month-summary{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+.month-summary strong{font-size:16px}
+.editdate{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.editdate input{flex:1}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+small.muted{color:var(--muted)}
+@media(max-width:360px){body{padding-left:9px;padding-right:9px}.card{padding:11px}.day{min-height:43px}.target-grid{gap:4px}.target{padding:9px 0}}
 </style>
 </head>
 <body>
+<header>
+ <div class="brand"><span class="logo">Q</span> Qada Tracker</div>
+ <button class="iconbtn" id="themeBtn" aria-label="Toggle theme" title="Toggle light/dark mode">☼</button>
+</header>
 
-<div class="card">
-  <div class="title">TRÆNINGSROTATION</div>
-  <div id="next" class="next"></div>
-  <div id="last" class="small"></div>
-  <div class="action-row">
-    <button id="done" class="done"></button>
-    <button id="cardio" class="cardio" type="button">Cardio</button>
+<main>
+<section id="setup" class="page">
+ <h1>Qada setup</h1><p class="sub">Enter your outstanding prayers and choose a daily target.</p>
+ <div class="card">
+  <div class="sectionhead"><h2>Initial outstanding debt</h2><span class="pill">Editable</span></div>
+  <div id="debtInputs"></div>
+  <p class="note">These are your starting amounts. Your completed registrations are deducted from each prayer count automatically. Editing these amounts never deletes your history.</p>
+  <button class="btn" id="saveDebt">Save outstanding debt</button>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>Daily target</h2><span class="pill">Planning only</span></div>
+  <p class="note">How many complete Qada sets do you intend to pray each day?</p>
+  <div class="target-grid" id="targetGrid"></div>
+  <p class="note" style="margin-top:10px">A target changes the estimate only. It never reduces your debt.</p>
+ </div>
+ <div class="card">
+  <h2>Repayment estimate</h2>
+  <div class="metrics">
+   <div class="metric"><div class="value" id="estimateTime">—</div><div class="label">Estimated time remaining</div></div>
+   <div class="metric"><div class="value" id="estimateDate">—</div><div class="label">Estimated completion</div></div>
   </div>
-</div>
-
-<div class="tabs">
-  <button class="tab active" data-tab="order">Rækkefølge</button>
-  <button class="tab" data-tab="history">Historik</button>
-  <button class="tab" data-tab="edit">Rediger</button>
-</div>
-
-<section id="order" class="section active">
-  <div class="card">
-    <div class="title">Vælg den muskelgruppe du træner</div>
-    <div id="groups"></div>
-    <div class="row">
-      <button id="undo" class="action">↶ Fortryd</button>
-      <button id="reset" class="action danger">Nulstil rotation</button>
-    </div>
-  </div>
+  <p class="note" id="estimateNote" style="margin:10px 0 0"></p>
+ </div>
 </section>
 
-<section id="history" class="section">
-  <div class="card">
-    <div class="title">Historik · sidste 6 måneder</div>
-    <div id="historyList"></div>
+<section id="daily" class="page active">
+ <h1>Daily tracker</h1><p class="sub">Record only complete Qada sets you have actually prayed.</p>
+ <div class="card">
+  <div class="date-line"><div><div class="bigdate" id="todayLabel"></div><div class="note" id="todaySub"></div></div><span class="pill" id="targetPill">Target: 0x</span></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>Today's completed sets</h2><span class="pill" id="todayCount">0 sets</span></div>
+  <div class="set-grid" id="todaySetButtons"></div>
+  <p class="note" style="margin:10px 0 0">Choose the total number of complete sets prayed today (1–5). Selecting a number replaces today's previous total; it does not add to it.</p>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>Outstanding debt</h2><span class="pill" id="totalRemainingLabel">—</span></div>
+  <div class="metrics">
+   <div class="metric"><div class="value" id="remainingSets">—</div><div class="label">Complete sets remaining*</div></div>
+   <div class="metric"><div class="value" id="completedSets">0</div><div class="label">Complete sets registered</div></div>
   </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="date-line"><span class="note" id="progressText">0% repaid</span><strong id="progressPct">0%</strong></div>
+  <div id="remainingBreakdown" style="margin-top:12px"></div>
+  <p class="note" style="margin:10px 0 0">*Based on the largest remaining prayer count, because a complete set includes all six prayers.</p>
+ </div>
+ <div class="card">
+  <h2>Register a previous day</h2>
+  <div class="editdate"><input type="date" id="pastDate"><button class="btn secondary" style="width:auto;margin:0" id="openPast">Open date</button></div>
+ </div>
 </section>
 
-<section id="edit" class="section">
-  <div class="card">
-    <div class="title">Én muskelgruppe pr. linje</div>
-    <textarea id="groupEditor"></textarea>
-    <div class="row" style="margin-top:8px">
-      <button id="saveGroups" class="action primary">Gem grupper</button>
-    </div>
+<section id="stats" class="page">
+ <h1>Statistics</h1><p class="sub">Browse your registrations by month and year.</p>
+ <div class="card">
+  <div class="calendar-head"><div class="month-title" id="monthTitle"></div><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+  <div class="calendar" id="calendar"></div>
+  <div class="month-summary"><span>Complete sets this month</span><strong id="monthTotal">0</strong></div>
+  <p class="note" style="margin:9px 0 0">Tap any date to view or edit its registration. A dash means no sets were registered.</p>
+ </div>
+ <div class="card">
+  <h2>Overall progress</h2>
+  <div class="metrics">
+   <div class="metric"><div class="value" id="statsPct">0%</div><div class="label">Debt repaid</div></div>
+   <div class="metric"><div class="value" id="statsRemaining">—</div><div class="label">Sets remaining*</div></div>
   </div>
-  <div class="card" id="appearanceCard">
-    <div class="title">INDSTILLINGER</div>
-    <div id="themeCurrent" class="small" style="margin-bottom:8px">Aktuel tilstand: Light mode</div>
-    <div class="edit-actions">
-      <button id="themeToggle" class="action primary theme-toggle" type="button">Dark mode</button>
-      <button id="clearData" class="action danger" type="button">Ryd</button>
-    </div>
-  </div>
-  <div class="card">
-    <div class="title">Backup</div>
-    <div class="small" style="margin-bottom:8px">Eksporter alle data til én JSON-fil. Importér filen på en anden telefon for at fortsætte.</div>
-    <div class="row">
-      <button id="export" class="action primary">Eksporter</button>
-      <label class="action" for="importFile">Importer</label>
-      <input id="importFile" type="file" accept=".json,application/json">
-    </div>
-  </div>
+ </div>
 </section>
+
+<section id="edit" class="page">
+ <h1>Edit registration</h1><p class="sub">Change the number of complete sets for this date.</p>
+ <div class="card">
+  <label class="fieldlabel" for="editDate">Date</label><input type="date" id="editDate">
+  <div style="height:14px"></div>
+  <div class="sectionhead"><h2>Complete sets prayed</h2><span class="pill">0–5 sets</span></div>
+  <div class="set-grid" id="editSetButtons"></div>
+  <button class="btn" id="saveEdit">Save registration</button>
+  <button class="btn danger" id="deleteEdit">Delete registration for this date</button>
+  <button class="btn secondary" id="cancelEdit">Back</button>
+ </div>
+</section>
+</main>
+
+<nav>
+ <button data-page="daily" class="active"><span class="navico">◷</span>Today</button>
+ <button data-page="stats"><span class="navico">▦</span>Calendar</button>
+ <button data-page="setup"><span class="navico">⚙</span>Setup</button>
+</nav>
+<div class="toast" id="toast"></div>
 
 <script>
-const KEY="traeningsrotation-v2";
-const defaultGroups=["Bryst+Triceps","Ryg+Biceps","Ben","Skuldre","Underarme","Nakke+Dødløft"];
-
-let state=load();
-state.groups=state.groups.map(g=>{
-  const known={
-    "bryst+triceps":"Bryst+Triceps",
-    "ryg+biceps":"Ryg+Biceps",
-    "ben":"Ben",
-    "skuldre":"Skuldre",
-    "underarme":"Underarme",
-    "nakke+dødløft":"Nakke+Dødløft"
-  };
-  return known[g] || g;
-});
-save();
-let selectedIndex=state.nextIndex;
-
-function load(){
-  try{
-    const x=JSON.parse(localStorage.getItem(KEY));
-    if(x && Array.isArray(x.groups) && x.groups.length) return x;
-  }catch(e){}
-  return {version:2,groups:defaultGroups,nextIndex:0,history:[]};
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function fmt(iso){
-  const d=new Date(iso);
-  return new Intl.DateTimeFormat("da-DK",{weekday:"long",day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(d);
-}
-function loadTheme(){
-  const theme=localStorage.getItem("traeningsrotation-theme")||"light";
-  document.body.classList.toggle("dark",theme==="dark");
-  updateThemeButton();
-}
-function updateThemeButton(){
-  const b=document.getElementById("themeToggle");
-  const current=document.getElementById("themeCurrent");
-  if(!b)return;
-  const dark=document.body.classList.contains("dark");
-  b.textContent=dark ? "Light mode/dark mode" : "Light mode/dark mode";
-  if(current) current.textContent=dark ? "Aktuel tilstand: Dark mode" : "Aktuel tilstand: Light mode";
-}
-function toggleTheme(){
-  const dark=!document.body.classList.contains("dark");
-  document.body.classList.toggle("dark",dark);
-  localStorage.setItem("traeningsrotation-theme",dark?"dark":"light");
-  updateThemeButton();
-}
-function clearAppData(){
-  if(!confirm("Ryd alle Træningsrotation-data, inklusive historik og rækkefølge?\n\nLav en backup først, hvis du vil kunne gendanne dataene.")) return;
-  localStorage.removeItem(KEY);
-  localStorage.removeItem("traeningsrotation-theme");
-  state={version:2,groups:[...defaultGroups],nextIndex:0,history:[]};
-  selectedIndex=0;
-  document.body.classList.remove("dark");
-  updateThemeButton();
-  render();
-  alert("Appdata er ryddet.");
-}
-
-function render(){
-  if(!state.groups.length)return;
-  if(selectedIndex<0||selectedIndex>=state.groups.length)selectedIndex=state.nextIndex;
-  document.getElementById("next").textContent=state.groups[selectedIndex];
-  const last=state.history[state.history.length-1];
-  document.getElementById("last").textContent=last ? "Sidst gennemført: "+state.groups[last.groupIndex]+" · "+fmt(last.time) : "Ingen træning registreret endnu";
-  const done=document.getElementById("done");
-  done.textContent="○ "+state.groups[selectedIndex]+" ikke gennemført";
-  done.className="done";
-  const g=document.getElementById("groups");g.innerHTML="";
-  state.groups.forEach((name,i)=>{
-    const b=document.createElement("button");
-    b.className="group"+(i===selectedIndex?" selected":"");
-    b.textContent=(i===state.nextIndex?"▶ ":"")+name;
-    b.onclick=()=>{selectedIndex=i;render()};
-    g.appendChild(b);
-  });
-  document.getElementById("undo").disabled=state.history.length===0;
-  renderHistory();
-  document.getElementById("groupEditor").value=state.groups.join("\n");
-}
-function logCardio(){
-  state.history.push({type:"cardio",time:new Date().toISOString()});
-  save(); renderHistory();
-  const b=document.getElementById("cardio");
-  b.textContent="✓ Cardio registreret"; b.classList.add("registered"); b.disabled=true;
-  setTimeout(()=>{b.textContent="Cardio";b.classList.remove("registered");b.disabled=false},900);
-}
-function complete(){
-  const idx=selectedIndex;
-  const done=document.getElementById("done");
-
-  // Give immediate visual confirmation that the training was registered.
-  done.disabled=true;
-  done.textContent="✓ Træning gennemført";
-  done.className="done ready";
-
-  setTimeout(()=>{
-    state.history.push({
-      groupIndex:idx,
-      time:new Date().toISOString(),
-      previousNextIndex:state.nextIndex
-    });
-    state.nextIndex=(idx+1)%state.groups.length;
-    selectedIndex=state.nextIndex;
-    save();
-    render();
-
-    // The button was temporarily disabled during the confirmation state.
-    // render() updates its visual state, but explicitly re-enable it here.
-    done.disabled=false;
-
-    // Small transition when moving to the next muscle group.
-    const next=document.getElementById("next");
-    next.classList.remove("transition-in");
-    void next.offsetWidth;
-    next.classList.add("transition-in");
-  },900);
-}
-function undo(){
-  if(!state.history.length)return;
-  const last=state.history.pop();
-  if(last.type!=="cardio"){
-    state.nextIndex=last.previousNextIndex;
-    selectedIndex=state.nextIndex;
-  }
-  save();render();
-}
-function reset(){
-  if(!confirm("Nulstil rotationen til første muskelgruppe?"))return;
-  state.nextIndex=0;selectedIndex=0;save();render();
-}
-function renderHistory(){
-  const el=document.getElementById("historyList");
-  const cutoff=Date.now()-183*24*60*60*1000;
-  const rows=state.history.filter(x=>new Date(x.time).getTime()>=cutoff).slice().reverse();
-  el.innerHTML="";
-  if(!rows.length){el.innerHTML='<div class="empty">Ingen træning registreret de sidste 6 måneder.</div>';return}
-  rows.forEach(x=>{
-    const d=document.createElement("div");d.className="history";
-    if(x.type==="cardio"){
-      d.innerHTML="<strong>Cardio</strong><br><span class='small'>"+escapeHtml(fmt(x.time))+"</span>";
-    }else{
-      d.innerHTML="<strong>"+escapeHtml(state.groups[x.groupIndex]??"Ukendt gruppe")+"</strong><br><span class='small'>"+escapeHtml(fmt(x.time))+"</span>";
-    }
-    el.appendChild(d);
-  });
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
-
-document.getElementById("themeToggle").onclick=toggleTheme;
-document.getElementById("clearData").onclick=clearAppData;
-document.getElementById("done").onclick=complete;document.getElementById("cardio").onclick=logCardio;
-document.getElementById("undo").onclick=undo;
-document.getElementById("reset").onclick=reset;
-
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
-  t.classList.add("active");document.getElementById(t.dataset.tab).classList.add("active");
-});
-
-document.getElementById("saveGroups").onclick=()=>{
-  const groups=document.getElementById("groupEditor").value.split("\n").map(x=>x.trim()).filter(Boolean);
-  if(!groups.length){alert("Du skal have mindst én muskelgruppe.");return}
-  const currentName=state.groups[state.nextIndex];
-  state.groups=groups;
-  const same=groups.indexOf(currentName);
-  state.nextIndex=same>=0?same:0;
-  selectedIndex=state.nextIndex;
-  save();render();
-  alert("Muskelgrupper gemt.");
-};
-
-document.getElementById("export").onclick=()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="traeningsrotation-backup.json";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
-
-document.getElementById("importFile").onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-    const imported=JSON.parse(await file.text());
-    if(!Array.isArray(imported.groups)||!imported.groups.length||!Array.isArray(imported.history))throw new Error();
-    imported.nextIndex=Math.max(0,Math.min(Number(imported.nextIndex)||0,imported.groups.length-1));
-    state=imported;selectedIndex=state.nextIndex;save();render();alert("Backup importeret.");
-  }catch(err){alert("Filen kunne ikke importeres.")}
-  e.target.value="";
-};
-loadTheme();
-render();
+(() => {
+ const PRAYERS=['Fajr','Dhuhr','Asr','Maghrib','Isha','Witr'];
+ const KEY='qadaTracker.v1';
+ const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+ const defaultDebt=Object.fromEntries(PRAYERS.map(p=>[p,4745]));
+ let state={debt:{...defaultDebt},target:0,logs:{},theme:'dark'};
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.debt&&saved.logs)state={...state,...saved,debt:{...defaultDebt,...saved.debt}}}catch(e){}
+ let selectedToday=0,selectedEdit=0,calendarDate=new Date();calendarDate.setDate(1);
+ const $=id=>document.getElementById(id);
+ const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+ const fmtDate=(iso,opts={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>new Date(iso+'T12:00:00').toLocaleDateString(undefined,opts);
+ const allSets=()=>Object.values(state.logs).reduce((a,b)=>a+(Number(b)||0),0);
+ const remaining=()=>Object.fromEntries(PRAYERS.map(p=>[p,Math.max(0,Number(state.debt[p]||0)-allSets())]));
+ const maxRemaining=()=>Math.max(0,...Object.values(remaining()));
+ const totalInitial=()=>PRAYERS.reduce((a,p)=>a+Math.max(0,Number(state.debt[p]||0)),0);
+ const totalLeft=()=>PRAYERS.reduce((a,p)=>a+remaining()[p],0);
+ const repaidPct=()=>totalInitial()===0?0:Math.min(100,Math.round((totalInitial()-totalLeft())/totalInitial()*100));
+ const showToast=msg=>{const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+ function applyTheme(){document.documentElement.dataset.theme=state.theme;$('themeBtn').textContent=state.theme==='dark'?'☼':'☾';document.querySelector('meta[name=theme-color]').content=state.theme==='dark'?'#101714':'#f2f6f3'}
+ $('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save();applyTheme()};
+ function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='stats')renderCalendar();if(id==='setup')renderSetup();if(id==='daily')renderDaily();window.scrollTo(0,0)}
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+ function renderSetup(){
+  $('debtInputs').innerHTML=PRAYERS.map(p=>`<div class="prayer-row"><div><div class="prayer-name">${p}</div><div class="prayer-hint">Initial outstanding</div></div><input type="number" min="0" step="1" inputmode="numeric" id="debt_${p}" value="${Math.max(0,Number(state.debt[p]||0))}"></div>`).join('');
+  $('targetGrid').innerHTML=[0,1,2,3,4,5].map(n=>`<button class="target ${state.target===n?'selected':''}" data-target="${n}">${n}x</button>`).join('');
+  document.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>{state.target=Number(b.dataset.target);save();renderSetup()});
+  renderEstimate();
+ }
+ $('saveDebt').onclick=()=>{for(const p of PRAYERS){const v=Number($('debt_'+p).value);if(!Number.isFinite(v)||v<0||!Number.isInteger(v)){showToast('Enter whole numbers of 0 or more');return}state.debt[p]=v}save();renderSetup();renderDaily();showToast('Outstanding debt updated')};
+ function renderEstimate(){
+  const days=maxRemaining(),target=state.target;
+  if(!target){$('estimateTime').textContent='Not set';$('estimateDate').textContent='—';$('estimateNote').textContent='Choose a daily target above to calculate an estimate.';return}
+  if(!days){$('estimateTime').textContent='Complete';$('estimateDate').textContent='—';$('estimateNote').textContent='There is no remaining Qada debt based on the current amounts and registrations.';return}
+  const needed=Math.ceil(days/target),end=new Date();end.setDate(end.getDate()+needed);
+  const years=Math.floor(needed/365),months=Math.floor((needed%365)/30),remainingDays=needed-years*365-months*30;
+  let parts=[];if(years)parts.push(years+'y');if(months)parts.push(months+'m');if(!years&&!months)parts.push(remainingDays+'d');
+  $('estimateTime').textContent=parts.join(' ');
+  $('estimateDate').textContent=end.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  $('estimateNote').textContent=`${days.toLocaleString()} complete sets remaining ÷ ${target} set${target===1?'':'s'} per day = ${needed.toLocaleString()} days. Estimate assumes you meet your target every day.`;
+ }
+ function renderDaily(){
+  const iso=todayISO();$('todayLabel').textContent=fmtDate(iso,{weekday:'long',day:'numeric',month:'long'});$('todaySub').textContent=fmtDate(iso,{year:'numeric'});
+  $('targetPill').textContent=`Target: ${state.target}x`;
+  selectedToday=Number(state.logs[iso]||0);
+  $('todaySetButtons').innerHTML=[1,2,3,4,5].map(n=>`<button class="setbtn ${selectedToday===n?'selected':''}" data-today="${n}">${n}x</button>`).join('');
+  document.querySelectorAll('[data-today]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.today);state.logs[iso]=n;save();renderDaily();showToast(`${n} complete set${n===1?'':'s'} saved`)});
+  $('todayCount').textContent=`${selectedToday} set${selectedToday===1?'':'s'}`;
+  const done=allSets(),left=remaining(),max=maxRemaining(),pct=repaidPct();
+  $('totalRemainingLabel').textContent=`${totalLeft().toLocaleString()} prayers`;
+  $('remainingSets').textContent=max.toLocaleString();$('completedSets').textContent=done.toLocaleString();
+  $('progressBar').style.width=pct+'%';$('progressText').textContent=`${pct}% of initial debt repaid`;$('progressPct').textContent=pct+'%';
+  $('remainingBreakdown').innerHTML=PRAYERS.map(p=>`<div class="prayer-row"><div class="prayer-name">${p}</div><strong style="text-align:right;font-size:13px">${left[p].toLocaleString()}</strong></div>`).join('');
+  $('pastDate').max=iso;
+ }
+ function renderCalendar(){
+  const y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('monthTitle').textContent=calendarDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+  const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let out=names.map(n=>`<div class="weekday">${n}</div>`).join(''),total=0;
+  for(let i=0;i<offset;i++)out+='<div class="day empty"></div>';
+  for(let d=1;d<=days;d++){const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,count=Number(state.logs[iso]||0);total+=count;out+=`<button class="day ${count?'done':''} ${iso===todayISO()?'today':''}" data-day="${iso}"><span class="num">${d}</span><span class="count">${count?count+'x':'–'}</span></button>`}
+  $('calendar').innerHTML=out;$('monthTotal').textContent=total+' sets';
+  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>openEdit(b.dataset.day));
+  $('statsPct').textContent=repaidPct()+'%';$('statsRemaining').textContent=maxRemaining().toLocaleString();
+ }
+ $('prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};
+ $('nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
+ function openEdit(iso){selectedEdit=Number(state.logs[iso]||0);$('editDate').value=iso;$('editSetButtons').innerHTML=[0,1,2,3,4,5].map(n=>`<button class="setbtn ${selectedEdit===n?'selected':''}" data-edit="${n}">${n}x</button>`).join('');document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{selectedEdit=Number(b.dataset.edit);document.querySelectorAll('[data-edit]').forEach(x=>x.classList.toggle('selected',Number(x.dataset.edit)===selectedEdit))});page('edit')}
+ $('openPast').onclick=()=>{const d=$('pastDate').value;if(!d){showToast('Choose a date first');return}if(d>todayISO()){showToast('Choose today or an earlier date');return}openEdit(d)};
+ $('saveEdit').onclick=()=>{const d=$('editDate').value;if(!d||d>todayISO()){showToast('Choose a valid date');return}if(selectedEdit===0)delete state.logs[d];else state.logs[d]=selectedEdit;save();calendarDate=new Date(d+'T12:00:00');calendarDate.setDate(1);renderDaily();page('stats');showToast('Registration updated')};
+ $('deleteEdit').onclick=()=>{const d=$('editDate').value;if(d)delete state.logs[d];save();renderDaily();page('stats');showToast('Registration deleted')};
+ $('cancelEdit').onclick=()=>page('stats');
+ applyTheme();renderSetup();renderDaily();renderCalendar();
+ // Register offline service worker when served from a secure origin.
+ if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
 </script>
-
-<footer class="app-version">
-  Træningsrotation · Version 1.10 · Senest ændret 25.09.2026
-</footer>
-</body>
-</html>
+</body></html>
